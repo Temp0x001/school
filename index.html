@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پروفایل رفتار دانش‌آموز</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Inter', -apple-system, sans-serif;
+            background: #0b0e14;
+            color: #e8edf5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(88, 101, 242, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        /* ---------- PARTICLE CANVAS ---------- */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .profile-card {
+            position: relative;
+            max-width: 720px;
+            width: 100%;
+            background: rgba(22, 27, 38, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            padding: 40px 36px 36px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: border-color 0.6s ease;
+            z-index: 1;
+            min-height: 420px;
+        }
+
+        .profile-card.glow-positive {
+            border-color: rgba(88, 101, 242, 0.30);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.7),
+                0 0 60px rgba(88, 101, 242, 0.06),
+                inset 0 1px 0 rgba(88, 101, 242, 0.10);
+        }
+
+        .profile-card.glow-negative {
+            border-color: rgba(237, 66, 69, 0.25);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.7),
+                0 0 60px rgba(237, 66, 69, 0.05),
+                inset 0 1px 0 rgba(237, 66, 69, 0.08);
+        }
+
+        /* ---------- HEADER / AVATAR ---------- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: nowrap;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a2f3f, #1a1f2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: #b3bedb;
+            border: 3px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar .emoji {
+            font-size: 44px;
+            line-height: 1;
+            filter: grayscale(0.2);
+            transition: filter 0.5s ease;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: transparent;
+            z-index: -1;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            opacity: 0;
+            transform: scale(0.9);
+            filter: blur(14px);
+        }
+
+        .avatar-glow.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .avatar-glow.positive {
+            background: radial-gradient(circle, rgba(88, 101, 242, 0.40), transparent 70%);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .avatar-glow.negative {
+            background: radial-gradient(circle, rgba(237, 66, 69, 0.35), transparent 70%);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.12);
+                opacity: 1;
+            }
+        }
+
+        .avatar.border-positive {
+            border-color: #5865F2;
+            box-shadow: 0 0 30px rgba(88, 101, 242, 0.20);
+            animation: borderPulse 2.2s ease-in-out infinite;
+        }
+
+        .avatar.border-negative {
+            border-color: #ed4245;
+            box-shadow: 0 0 30px rgba(237, 66, 69, 0.18);
+            animation: borderPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes borderPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(88, 101, 242, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(88, 101, 242, 0.35);
+            }
+        }
+
+        .avatar.border-negative {
+            animation-name: borderPulseNegative;
+        }
+
+        @keyframes borderPulseNegative {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(237, 66, 69, 0.12);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(237, 66, 69, 0.30);
+            }
+        }
+
+        .student-info {
+            flex: 1;
+            min-width: 0;
+            text-align: right;
+        }
+
+        .student-name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .student-name .badge {
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(88, 101, 242, 0.18);
+            color: #8a9af5;
+            padding: 2px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(88, 101, 242, 0.12);
+        }
+
+        .student-details {
+            font-size: 14px;
+            color: #8e96ac;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .student-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .student-details .dot {
+            color: #4a5268;
+        }
+
+        /* ---------- SCORE ---------- */
+        .score-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: background 0.4s ease;
+        }
+
+        .score-label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #8e96ac;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .score-label .icon {
+            font-size: 18px;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            direction: ltr;
+            /* numbers with sign appear correctly */
+        }
+
+        .score-number {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+            transition: color 0.4s ease;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score-number.positive {
+            color: #8a9af5;
+        }
+
+        .score-number.negative {
+            color: #f58a8a;
+        }
+
+        .score-number.neutral {
+            color: #8e96ac;
+        }
+
+        .score-points {
+            font-size: 16px;
+            font-weight: 500;
+            color: #4a5268;
+            margin-right: 4px;
+        }
+
+        .score-pop {
+            display: inline-block;
+            animation: scorePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scorePop {
+            0% {
+                transform: scale(1);
+            }
+
+            40% {
+                transform: scale(1.30);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* ---------- LOG ---------- */
+        .log-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .log-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #d4dce8;
+            letter-spacing: 0.2px;
+        }
+
+        .log-count {
+            font-size: 13px;
+            color: #4a5268;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+
+        .log-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .log-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .log-list::-webkit-scrollbar-thumb {
+            background: #2a2f3f;
+            border-radius: 10px;
+        }
+
+        /* ---------- LOG ENTRY ---------- */
+        .log-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background 0.25s ease, transform 0.2s ease, border-color 0.3s ease;
+            cursor: default;
+            animation: entrySlide 0.4s ease both;
+        }
+
+        .log-entry:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+
+        @keyframes entrySlide {
+            0% {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .log-entry .entry-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            margin-top: 1px;
+            transition: transform 0.3s ease;
+            /* icon stays at the start (right side in RTL) */
+        }
+
+        .log-entry.positive .entry-icon {
+            background: rgba(88, 101, 242, 0.15);
+            color: #8a9af5;
+        }
+
+        .log-entry.negative .entry-icon {
+            background: rgba(237, 66, 69, 0.13);
+            color: #f58a8a;
+        }
+
+        .log-entry .entry-body {
+            flex: 1;
+            min-width: 0;
+            text-align: right;
+        }
+
+        .log-entry .entry-desc {
+            font-size: 15px;
+            font-weight: 500;
+            color: #e8edf5;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .log-entry .entry-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+            font-size: 12px;
+            color: #4a5268;
+            direction: ltr;
+            /* numbers with sign appear correctly */
+            justify-content: flex-end;
+        }
+
+        .log-entry .entry-meta .points {
+            font-weight: 600;
+            padding: 1px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            direction: ltr;
+        }
+
+        .log-entry.positive .entry-meta .points {
+            background: rgba(88, 101, 242, 0.12);
+            color: #8a9af5;
+        }
+
+        .log-entry.negative .entry-meta .points {
+            background: rgba(237, 66, 69, 0.10);
+            color: #f58a8a;
+        }
+
+        .log-entry .entry-time {
+            color: #4a5268;
+        }
+
+        .log-entry.positive.highlight {
+            border-color: rgba(88, 101, 242, 0.15);
+            background: rgba(88, 101, 242, 0.04);
+        }
+
+        /* ---------- LOADING / ERROR ---------- */
+        .loading-state,
+        .error-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #8e96ac;
+        }
+
+        .loading-state .spinner {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            border: 3px solid rgba(255, 255, 255, 0.06);
+            border-top-color: #8a9af5;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error-state .error-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .error-state .error-msg {
+            font-size: 15px;
+            color: #f58a8a;
+        }
+
+        .error-state .error-hint {
+            font-size: 13px;
+            color: #4a5268;
+            margin-top: 8px;
+        }
+
+        /* ---------- EMPTY STATE ---------- */
+        .empty-state {
+            text-align: center;
+            padding: 30px 20px;
+            color: #4a5268;
+            font-size: 14px;
+            border: 1px dashed rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 24px 18px 24px;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .avatar {
+                width: 68px;
+                height: 68px;
+                font-size: 30px;
+            }
+
+            .avatar .emoji {
+                font-size: 34px;
+            }
+
+            .student-name {
+                font-size: 21px;
+            }
+
+            .student-name .badge {
+                font-size: 11px;
+                padding: 1px 10px;
+            }
+
+            .student-details {
+                font-size: 12px;
+                gap: 10px;
+            }
+
+            .score-section {
+                padding: 14px 18px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+            }
+
+            .score-number {
+                font-size: 34px;
+            }
+
+            .log-entry {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+
+            .log-entry .entry-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+
+            .log-entry .entry-desc {
+                font-size: 14px;
+            }
+
+            .log-entry .entry-meta {
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .profile-card {
+                padding: 18px 12px 20px;
+                border-radius: 20px;
+            }
+
+            .avatar {
+                width: 56px;
+                height: 56px;
+            }
+
+            .avatar .emoji {
+                font-size: 28px;
+            }
+
+            .student-name {
+                font-size: 18px;
+            }
+
+            .score-number {
+                font-size: 28px;
+            }
+
+            .log-entry .entry-desc {
+                font-size: 13px;
+            }
+
+            .log-entry .entry-meta {
+                font-size: 11px;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="profile-card" id="profileCard">
+
+        <!-- LOADING -->
+        <div class="loading-state" id="loadingState">
+            <div class="spinner"></div>
+            <div>در حال بارگذاری پروفایل…</div>
+        </div>
+
+        <!-- ERROR -->
+        <div class="error-state" id="errorState" style="display:none;">
+            <span class="error-icon">⚠️</span>
+            <div class="error-msg" id="errorMsg">خطا در بارگذاری داده‌ها.</div>
+            <div class="error-hint">لطفاً مطمئن شوید فایل JSON معتبر است و در مسیر درست قرار دارد.</div>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="profileContent" style="display:none;">
+
+            <!-- HEADER -->
+            <div class="profile-header">
+                <div class="avatar-wrapper">
+                    <div class="avatar" id="avatar">
+                        <span class="emoji" id="avatarEmoji">🧑‍🎓</span>
+                    </div>
+                    <div class="avatar-glow" id="avatarGlow"></div>
+                </div>
+                <div class="student-info">
+                    <div class="student-name" id="studentName">
+                        دانش‌آموز
+                        <span class="badge" id="studentClass">—</span>
+                    </div>
+                    <div class="student-details">
+                        <span id="studentId">🎓 شناسه: —</span>
+                        <span class="dot">•</span>
+                        <span id="studentJoined">📅 عضویت: —</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCORE -->
+            <div class="score-section" id="scoreSection">
+                <div class="score-label">
+                    <span class="icon">⭐</span>
+                    امتیاز رفتار
+                </div>
+                <div class="score-display">
+                    <span class="score-points">امتیاز</span>
+                    <span class="score-number neutral" id="scoreNumber">0</span>
+                </div>
+            </div>
+
+            <!-- LOG -->
+            <div class="log-header">
+                <span class="log-title">📋 گزارش رفتار</span>
+                <span class="log-count" id="logCount">۰ مورد</span>
+            </div>
+
+            <div class="log-list" id="logList"></div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  CONFIGURATION
+        // ================================================================
+        const STUDENT_ID = 'auto';
+
+        // ================================================================
+        //  DERIVE STUDENT ID FROM FILENAME
+        // ================================================================
+        function getStudentIdFromFilename() {
+            try {
+                const path = window.location.pathname;
+                const filename = path.split('/').pop() || '';
+                const name = filename.replace(/\.html$/i, '');
+                if (name && name.length > 0) return name;
+                return null;
+            } catch (_) { return null; }
+        }
+
+        function resolveStudentId() {
+            if (STUDENT_ID !== 'auto') return STUDENT_ID;
+            const fromFile = getStudentIdFromFilename();
+            if (fromFile) return fromFile;
+            console.warn('نام دانش‌آموز از نام فایل تشخیص داده نشد، از مقدار پیش‌فرض "student" استفاده می‌شود.');
+            return 'student';
+        }
+
+        const studentId = resolveStudentId();
+        const jsonPath = `${studentId}.json`;
+
+        console.log(`📁 شناسه دانش‌آموز: ${studentId}`);
+        console.log(`📄 فایل JSON: ${jsonPath}`);
+
+        // ================================================================
+        //  PARTICLE SYSTEM
+        // ================================================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrame = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                const colors = [
+                    '#5865F2', '#8a9af5', '#a8b5ff', '#4752c4',
+                    '#f5a88a', '#f58a8a', '#f5c88a', '#8af5c8',
+                    '#ffffff', '#c8d8ff'
+                ];
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * 2 * Math.PI;
+                const speed = 2 + Math.random() * 6;
+                this.vx = Math.cos(angle) * speed * (0.6 + Math.random() * 0.8);
+                this.vy = Math.sin(angle) * speed * (0.6 + Math.random() * 0.8) - 1.5;
+                this.size = 4 + Math.random() * 8;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.life = 1;
+                this.decay = 0.008 + Math.random() * 0.015;
+                this.gravity = 0.04 + Math.random() * 0.04;
+                this.rotation = Math.random() * 2 * Math.PI;
+                this.rotSpeed = (Math.random() - 0.5) * 0.08;
+                this.shape = Math.random() > 0.5 ? 'circle' : 'square';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= 0.99;
+                this.life -= this.decay;
+                this.rotation += this.rotSpeed;
+                return this.life > 0;
+            }
+
+            draw(ctx) {
+                const alpha = Math.max(0, this.life);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+
+                if (this.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 0.5 * this.life, 0, 2 * Math.PI);
+                    ctx.fill();
+                } else {
+                    const s = this.size * 0.5 * this.life;
+                    ctx.fillRect(-s / 2, -s / 2, s, s);
+                }
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 12;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function spawnParticles(x, y, count = 60) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y));
+            }
+            if (!animFrame) animateParticles();
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.update());
+            particles.forEach(p => p.draw(ctx));
+            if (particles.length > 0) {
+                animFrame = requestAnimationFrame(animateParticles);
+            } else {
+                animFrame = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // ================================================================
+        //  RENDER PROFILE
+        // ================================================================
+        function renderProfile(data) {
+            const { student, entries } = data;
+
+            // Student info
+            document.getElementById('avatarEmoji').textContent = student.avatar || '🧑‍🎓';
+            document.getElementById('studentName').childNodes[0].textContent = student.name || 'دانش‌آموز';
+            document.getElementById('studentClass').textContent = student.class || '—';
+            document.getElementById('studentId').textContent = `🎓 شناسه: ${student.id || '—'}`;
+            document.getElementById('studentJoined').textContent = `📅 عضویت: ${student.joined || '—'}`;
+
+            // Score
+            const totalScore = entries.reduce((sum, e) => sum + (e.points || 0), 0);
+            const scoreNumber = document.getElementById('scoreNumber');
+            scoreNumber.textContent = totalScore;
+            scoreNumber.className = 'score-number';
+            if (totalScore > 0) scoreNumber.classList.add('positive');
+            else if (totalScore < 0) scoreNumber.classList.add('negative');
+            else scoreNumber.classList.add('neutral');
+
+            // Card glow
+            const card = document.getElementById('profileCard');
+            const avatar = document.getElementById('avatar');
+            const glow = document.getElementById('avatarGlow');
+            card.classList.remove('glow-positive', 'glow-negative');
+            avatar.classList.remove('border-positive', 'border-negative');
+            glow.classList.remove('active', 'positive', 'negative');
+
+            if (totalScore > 0) {
+                card.classList.add('glow-positive');
+                avatar.classList.add('border-positive');
+                glow.classList.add('active', 'positive');
+            } else if (totalScore < 0) {
+                card.classList.add('glow-negative');
+                avatar.classList.add('border-negative');
+                glow.classList.add('active', 'negative');
+            }
+
+            // Log entries
+            const logList = document.getElementById('logList');
+            const logCount = document.getElementById('logCount');
+            logList.innerHTML = '';
+
+            const sorted = [...entries].sort((a, b) => {
+                const da = new Date(a.date + 'T' + a.time);
+                const db = new Date(b.date + 'T' + b.time);
+                return db - da;
+            });
+
+            if (sorted.length === 0) {
+                logList.innerHTML = `
+              <div class="empty-state">
+                ✨ هنوز هیچ رفتاری ثبت نشده است.
+              </div>
+            `;
+            } else {
+                sorted.forEach((entry, index) => {
+                    const el = document.createElement('div');
+                    el.className = `log-entry ${entry.type}`;
+                    el.style.animationDelay = `${index * 0.04}s`;
+
+                    const icon = entry.type === 'positive' ? '✨' : '⚠️';
+                    const pts = entry.points || 0;
+                    // Sign is placed before number using dir=ltr in CSS
+                    const pointsLabel = pts >= 0 ? `+${pts}` : `${pts}`;
+
+                    el.innerHTML = `
+                <div class="entry-icon">${icon}</div>
+                <div class="entry-body">
+                  <div class="entry-desc">${entry.desc || '—'}</div>
+                  <div class="entry-meta">
+                    <span class="points">${pointsLabel}</span>
+                    <span class="entry-time">${entry.date || ''} · ${entry.time || ''}</span>
+                  </div>
+                </div>
+              `;
+
+                    if (entry.type === 'positive') {
+                        el.style.cursor = 'pointer';
+                        el.addEventListener('click', (e) => {
+                            const rect = el.getBoundingClientRect();
+                            spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+                            scoreNumber.classList.remove('score-pop');
+                            void scoreNumber.offsetWidth;
+                            scoreNumber.classList.add('score-pop');
+                        });
+                        if (index === 0) {
+                            setTimeout(() => {
+                                const rect = el.getBoundingClientRect();
+                                spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+                            }, 500);
+                        }
+                    }
+
+                    logList.appendChild(el);
+                });
+            }
+
+            logCount.textContent = `${sorted.length} مورد`;
+
+            // Click on score
+            scoreNumber.addEventListener('click', () => {
+                if (totalScore > 0) {
+                    const rect = scoreNumber.getBoundingClientRect();
+                    spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 80);
+                    scoreNumber.classList.remove('score-pop');
+                    void scoreNumber.offsetWidth;
+                    scoreNumber.classList.add('score-pop');
+                }
+            });
+
+            // Click on avatar
+            avatar.addEventListener('click', () => {
+                const rect = avatar.getBoundingClientRect();
+                spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 50);
+            });
+
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'none';
+            document.getElementById('profileContent').style.display = 'block';
+        }
+
+        // ================================================================
+        //  LOAD JSON
+        // ================================================================
+        function loadData() {
+            const loading = document.getElementById('loadingState');
+            const error = document.getElementById('errorState');
+            const content = document.getElementById('profileContent');
+
+            loading.style.display = 'block';
+            error.style.display = 'none';
+            content.style.display = 'none';
+
+            fetch(jsonPath)
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status} — فایل پیدا نشد`);
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    if (!data.student || !data.entries || !Array.isArray(data.entries)) {
+                        throw new Error('ساختار JSON نامعتبر: "student" یا "entries" وجود ندارد.');
+                    }
+                    renderProfile(data);
+                })
+                .catch(err => {
+                    console.error('❌ خطا در بارگذاری:', err);
+                    loading.style.display = 'none';
+                    error.style.display = 'block';
+                    document.getElementById('errorMsg').textContent =
+                        `بارگذاری "${jsonPath}" امکان‌پذیر نیست: ${err.message}`;
+                    document.getElementById('profileContent').style.display = 'none';
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadData);
+
+        window.addEventListener('resize', () => {
+            if (particles.length === 0) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        });
+
+        console.log('📋 پروفایل دانش‌آموز (RTL) بارگذاری شد.');
+        console.log(`🔍 جستجوی JSON در: ${jsonPath}`);
+    </script>
+
+</body>
+
+</html>
