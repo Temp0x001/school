@@ -729,8 +729,7 @@
             if (STUDENT_ID !== 'auto') return STUDENT_ID;
             const fromFile = getStudentIdFromFilename();
             if (fromFile) return fromFile;
-            console.warn('نام دانش‌آموز از نام فایل تشخیص داده نشد، از مقدار پیش‌فرض "student" استفاده می‌شود.');
-            return 'student';
+            return 'index';
         }
 
         const studentId = resolveStudentId();
